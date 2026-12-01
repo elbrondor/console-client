@@ -2,6 +2,28 @@
 
 This is a simple linux console client for pCloud cloud storage. 
 
+## Fork status
+
+This repository is a fork of
+[pcloudcom/console-client](https://github.com/pcloudcom/console-client).
+It contains compatibility fixes for current Linux build tools and a login
+fallback for pCloud accounts whose legacy digest login is rejected.
+
+The fork has been built, installed, and tested on Debian GNU/Linux 13.7
+(trixie), x86_64, using GCC 14.2.0 and CMake 3.31.6.
+
+## Changes in this fork
+
+- Fixed C type errors rejected by GCC 14, including path delimiters, callback
+  arguments, function pointers, and RSA key parameter declarations.
+- Fixed invalid error-buffer handling in backend API calls.
+- Fixed missing declarations and headers required by current compilers.
+- Fixed asynchronous callback value ownership to avoid invalid pointer and
+  integer conversions.
+- Added a login fallback: when the legacy SHA-1 digest login returns pCloud
+  error 2000, the client retries once with the existing direct password login
+  over TLS before reporting `BAD_LOGIN_DATA`.
+
 ## Required libraries 
 [Zlib](http://zlib.net/)  A Massively Spiffy Yet Delicately Unobtrusive Compression Library.  
 [Boost](http://www.boost.org/) Boost system and boost program options libraries used.  

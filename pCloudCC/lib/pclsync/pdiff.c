@@ -446,6 +446,11 @@ static psync_socket *get_connected_socket(){
     psync_socket_close(sock);
     psync_free(res);
 
+    if (result==2000 && digest){
+      digest=0;
+      continue;
+    }
+
     if (result==2000 || result==2012 || result==2064 || result==2074 || result==2092){
       psync_my_2fa_code_type=0;
       psync_my_2fa_code[0]=0;
@@ -675,6 +680,8 @@ static psync_socket *get_connected_socket(){
 
     //If the flag is up, send a first login event to track the number of sucessful installs.
     if (isFirstLogin) {
+      char *eventError = NULL;
+
       debug(D_NOTICE, "This is a first login. Send the FIRST_LOGIN event. Token:[%s], User id: [%lu]", psync_my_auth, (unsigned long)userid);
       time_t rawtime;
       time(&rawtime);
@@ -697,7 +704,8 @@ static psync_socket *get_connected_socket(){
         P_OS_ID,
         rawtime,
         &params,
-        res);
+        &eventError);
+      psync_free(eventError);
     }
     else {
       debug(D_NOTICE, "Not a first login. Run sync event.");
